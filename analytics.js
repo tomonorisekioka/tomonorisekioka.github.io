@@ -3,6 +3,7 @@
   "use strict";
   const ID = "G-F9FJ0MR7B1";
   const KEY = "ts-analytics-consent-v1";
+  const english = document.documentElement.getAttribute("data-analytics-lang") === "en";
   let choice = null;
   let loaded = false;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
@@ -39,17 +40,17 @@
     const panel = document.createElement("div");
     panel.className = "analytics-consent";
     panel.setAttribute("role", "region");
-    panel.setAttribute("aria-label", "アクセス解析の設定");
+    panel.setAttribute("aria-label", english ? "Analytics preferences" : "アクセス解析の設定");
     const text = document.createElement("p");
-    text.textContent = "このサイトではGoogle Analyticsを使って閲覧状況を集計します。広告目的では利用しません。";
+    text.textContent = english ? "This site uses Google Analytics to measure visits. Analytics are not used for advertising." : "このサイトではGoogle Analyticsを使って閲覧状況を集計します。広告目的では利用しません。";
     const actions = document.createElement("div");
     actions.className = "analytics-consent-actions";
     const yes = document.createElement("button");
     yes.type = "button";
-    yes.textContent = "許可する";
+    yes.textContent = english ? "Allow" : "許可する";
     const no = document.createElement("button");
     no.type = "button";
-    no.textContent = "許可しない";
+    no.textContent = english ? "Decline" : "許可しない";
     no.className = "analytics-consent-no";
     actions.append(no, yes);
     panel.append(text, actions);
@@ -68,14 +69,14 @@
     const button = document.createElement("button");
     button.className = "analytics-settings";
     button.type = "button";
-    button.textContent = "アクセス解析の設定";
+    button.textContent = english ? "Analytics preferences" : "アクセス解析の設定";
     button.addEventListener("click", () => {
       // Withdrawal prevents subsequent visits from being measured; any
       // already-loaded tag cannot be unloaded without reloading the page.
       try { localStorage.removeItem(KEY); } catch (e) {}
       window.location.reload();
     });
-    button.title = "アクセス解析の許可・拒否を変更する";
+    button.title = english ? "Change your analytics consent" : "アクセス解析の許可・拒否を変更する";
     footer.appendChild(button);
   }
   function start() {
