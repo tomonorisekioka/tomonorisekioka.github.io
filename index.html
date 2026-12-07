@@ -320,6 +320,22 @@
       });
     });
     system.addEventListener('change', function () { if (mode === 'auto') refresh(); });
+    // Also restore a preference changed on another page or in another tab.
+    function syncThemePreference() {
+      try {
+        var saved = localStorage.getItem('ts-theme');
+        mode = (saved === 'light' || saved === 'dark') ? saved : 'auto';
+        if (mode === 'auto') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        refresh();
+      } catch (e) { /* Keep the current selection if storage is unavailable. */ }
+    }
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'ts-theme' || event.key === null) syncThemePreference();
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) syncThemePreference();
+    });
     document.addEventListener('click', function (event) {
       if (menu.open && !menu.contains(event.target)) menu.open = false;
     });
