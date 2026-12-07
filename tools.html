@@ -1,14 +1,10 @@
 <!doctype html>
-<html lang="ja" data-analytics-lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f3f7f8"><title>海洋生物多様性データ活用ツール | Tomonori Sekioka</title><script>
+<html lang="ja" data-analytics-lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f3f7f8"><title>海洋生物多様性データ活用ツール | Marine biodiversity data tools | Tomonori Sekioka</title><script>
 (function(){
-  const lang = new URLSearchParams(location.search).get("lang")==="en"?"en":"ja";
-  document.documentElement.lang=lang;
-  document.documentElement.dataset.analyticsLang=lang;
   try {
     const theme = localStorage.getItem("ts-theme");
     if(theme==="light"||theme==="dark")document.documentElement.setAttribute("data-theme",theme);
   } catch(e) { /* Follow the OS if storage is unavailable. */ }
-  if(lang==="en")document.title="Marine biodiversity data tools | Tomonori Sekioka";
 })();
 </script><style>
 :root{color-scheme:light;--ink:#18323e;--muted:#47717e;--bg:#f3f7f8;--surface:#fff;--line:#9eb4bd;--accent:#08786c;--pale:#e6f1ef;--card-line:#d1e0e4;--selected-ink:#fff}
@@ -16,12 +12,8 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--ink:#e3eef0;--muted:#8adace;--bg:#12232c;--surface:#1c333e;--line:#3b5661;--accent:#8adace;--pale:#294550;--card-line:#3b5661;--selected-ink:#12232c}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:52px 24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 28px}small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase}a.card{display:block;background:var(--surface);color:inherit;border:1px solid var(--card-line);border-radius:14px;padding:24px;margin:16px 0;text-decoration:none}a.card:hover,a.card:focus-visible{border-color:#168276;box-shadow:0 0 0 3px #16827633}h2{font-size:24px;margin:0 0 8px}p{margin:8px 0}strong{color:var(--accent)}footer{margin-top:32px;font-size:14px}footer a{color:inherit}
 a.card img.tool-preview{display:block;width:100%;height:auto;border:1px solid #9eb4bd66;border-radius:8px;margin:14px 0 16px}a.card img[hidden]{display:none}@media(max-width:540px){main{padding:30px 16px}a.card{padding:16px}}
 .analytics-consent{position:fixed;z-index:100;left:16px;right:16px;bottom:16px;max-width:620px;margin:auto;padding:16px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 4px 24px #0003;font-size:14px}.analytics-consent p{margin:0 0 12px}.analytics-consent-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.analytics-consent button,.analytics-settings{font:inherit;cursor:pointer}.analytics-consent button{border:1px solid #08786c;border-radius:7px;padding:8px 14px;background:#08786c;color:white}.analytics-consent button.analytics-consent-no{background:transparent;color:inherit;border-color:var(--line)}.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.analytics-settings{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:14px}button:focus-visible{outline:2px solid #168276;outline-offset:3px}
-[lang="ja"] [data-language="en"],[lang="en"] [data-language="ja"]{display:none!important}
+
 .tools-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.language-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.5}
-.language-switch a{display:block;padding:5px 9px;border-radius:4px;text-decoration:none;color:inherit;white-space:nowrap}
-.language-switch a[aria-current="true"]{background:var(--accent);color:var(--selected-ink);font-weight:650}
-.language-switch a:focus-visible{outline:2px solid #168276;outline-offset:2px}
 
 .tools-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .theme-menu{position:relative;flex:none;margin-left:0;font-size:12px}
@@ -37,21 +29,21 @@ a.card img.tool-preview{display:block;width:100%;height:auto;border:1px solid #9
 .theme-options button[aria-pressed="true"]{font-weight:750;color:var(--accent)}
 .theme-options button[aria-pressed="true"]::after{content:"✓";font-size:14px}
 @media(max-width:540px){.theme-menu summary{min-width:78px;padding:6px 8px}.theme-options{width:186px}}
-</style><script defer src="analytics.js?v=20261207-tools"></script></head><body><main><div class="tools-topline"><small><span data-language="ja">研究・学習ツール</span><span data-language="en">Research &amp; learning tools</span></small><div class="tools-controls"><nav class="language-switch" aria-label="表示言語 / Language"><a href="?lang=ja" lang="ja" data-set-language="ja">日本語</a><a href="?lang=en" lang="en" data-set-language="en">English</a></nav><details class="theme-menu" id="theme-menu">
+.bilingual-subtitle{display:block;color:var(--muted);font-weight:400;font-size:.82em;line-height:1.5;letter-spacing:normal;margin-top:4px}
+h1 .bilingual-subtitle{font-size:.52em;margin-top:10px;letter-spacing:-.02em}
+h2 .bilingual-subtitle{font-size:.65em}
+p .bilingual-subtitle{margin-top:6px;font-size:.85em}
+small .bilingual-subtitle{font-size:.85em;margin-top:2px}
+strong .bilingual-subtitle{font-size:.78em}
+.footer-inner .bilingual-subtitle{display:inline;margin:0 0 0 .45em}
+</style><script defer src="analytics.js?v=20261207-tools"></script></head><body><main><div class="tools-topline"><small>研究・学習ツール<span class="bilingual-subtitle" lang="en">Research &amp; learning tools</span></small><div class="tools-controls"><details class="theme-menu" id="theme-menu">
         <summary aria-label="表示テーマを選択" title="表示テーマを選択"><span class="theme-glyph" aria-hidden="true">◐</span><span id="theme-current">Auto</span><span class="theme-chevron" aria-hidden="true">⌄</span></summary>
         <div class="theme-options" role="group" aria-label="表示テーマ">
-          <button type="button" data-theme-option="auto" aria-pressed="true"><span data-language="ja">Auto · OSに合わせる</span><span data-language="en">Auto · System</span></button>
+          <button type="button" data-theme-option="auto" aria-pressed="true">Auto · OSに合わせる</button>
           <button type="button" data-theme-option="light" aria-pressed="false">☀ Light</button>
           <button type="button" data-theme-option="dark" aria-pressed="false">☾ Dark</button>
         </div>
-      </details></div></div><h1><span data-language="ja">海洋生物多様性データを活用する</span><span data-language="en">Explore marine biodiversity data</span></h1><a class="card" href="/marine-biodiversity-data-workflow/online.html" data-analytics-event="lesson_online_click"><h2><span data-language="ja">インタラクティブ教材</span><span data-language="en">Interactive lesson</span></h2><img class="tool-preview" src="assets/tools-lesson.webp" alt="解析ワークフローとAIを活用した実習手順を示す教材の画面" data-alt-en="Interactive lesson screenshot showing the analysis workflow and AI-assisted practical steps" width="1600" height="1000" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">お好みのAIアシスタントとR・QGISを使い、OBIS・GBIFの生物出現記録の取得、確認、地図化、解析を学ぶ教材です。</span><span data-language="en">Learn to retrieve, check, map and analyse OBIS and GBIF occurrence records with your preferred AI assistant, R and QGIS.</span></p><strong><span data-language="ja">Zenodoで教材を入手する ↗</span><span data-language="en">Start the online lesson ↗</span></strong></a><p style="font-size:14px;margin:0 0 20px 24px"><a style="color:inherit" href="https://doi.org/10.5281/zenodo.24904219" data-analytics-event="lesson_zenodo_click">Downloads &amp; citation (Zenodo) ↗</a> · <a style="color:inherit" href="https://github.com/tomonorisekioka/marine-biodiversity-data-workflow" data-analytics-event="lesson_github_click"><span data-language="ja">GitHubリポジトリ ↗</span><span data-language="en">GitHub repository ↗</span></a></p><a class="card" href="https://amphipod-occurrence-atlas.pages.dev/" data-analytics-event="atlas_open_click"><h2><span data-language="ja">Amphipod Occurrence Atlas（ヨコエビ分布アトラス）</span><span data-language="en">Amphipod Occurrence Atlas</span></h2><img class="tool-preview" src="assets/atlas.png" alt="Amphipod Occurrence Atlasの画面" data-alt-en="Amphipod Occurrence Atlas screenshot" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">海産ヨコエビ類の全球分布を、緯度・水深・環境勾配に沿って探索・比較できるツールです。</span><span data-language="en">Explore and compare global distributions of marine amphipods across latitude, depth and environmental gradients.</span></p><strong><span data-language="ja">アトラスを開く ↗</span><span data-language="en">Open the atlas ↗</span></strong></a><footer class="footer-inner"><a href="https://tomonorisekioka.github.io/"><span data-language="ja">関岡 寛知</span><span data-language="en">Tomonori Sekioka</span></a></footer></main><script>
-const pageLanguage=document.documentElement.lang;
-document.querySelectorAll("[data-set-language]").forEach(function(link){
-  if(link.dataset.setLanguage===pageLanguage)link.setAttribute("aria-current","true");
-});
-if(pageLanguage==="en")document.querySelectorAll("[data-alt-en]").forEach(function(img){
-  img.alt=img.dataset.altEn;
-});
+      </details></div></div><h1>海洋生物多様性データを活用する<span class="bilingual-subtitle" lang="en">Explore marine biodiversity data</span></h1><a class="card" href="/marine-biodiversity-data-workflow/online.html" data-analytics-event="lesson_online_click"><h2>インタラクティブ教材<span class="bilingual-subtitle" lang="en">Interactive lesson</span></h2><img class="tool-preview" src="assets/tools-lesson.webp" alt="解析ワークフローとAIを活用した実習手順を示す教材の画面" width="1600" height="1000" decoding="async" onerror="this.hidden=true"><p>お好みのAIアシスタントとR・QGISを使い、OBIS・GBIFの生物出現記録の取得、確認、地図化、解析を学ぶ教材です。<span class="bilingual-subtitle" lang="en">Learn to retrieve, check, map and analyse OBIS and GBIF occurrence records with your preferred AI assistant, R and QGIS.</span></p><strong>オンライン教材を開く ↗<span class="bilingual-subtitle" lang="en">Start the online lesson ↗</span></strong></a><p style="font-size:14px;margin:0 0 20px 24px"><a style="color:inherit" href="https://doi.org/10.5281/zenodo.24904219" data-analytics-event="lesson_zenodo_click">ダウンロード・引用情報 / <span lang="en">Downloads &amp; citation</span> (Zenodo) ↗</a> · <a style="color:inherit" href="https://github.com/tomonorisekioka/marine-biodiversity-data-workflow" data-analytics-event="lesson_github_click">GitHubリポジトリ ↗<span class="bilingual-subtitle" lang="en">GitHub repository ↗</span></a></p><a class="card" href="https://amphipod-occurrence-atlas.pages.dev/" data-analytics-event="atlas_open_click"><h2>Amphipod Occurrence Atlas<span class="bilingual-subtitle" lang="ja">ヨコエビ分布アトラス</span></h2><img class="tool-preview" src="assets/atlas.png" alt="Amphipod Occurrence Atlasの画面" decoding="async" onerror="this.hidden=true"><p>海産ヨコエビ類の全球分布を、緯度・水深・環境勾配に沿って探索・比較できるツールです。<span class="bilingual-subtitle" lang="en">Explore and compare global distributions of marine amphipods across latitude, depth and environmental gradients.</span></p><strong>アトラスを開く ↗<span class="bilingual-subtitle" lang="en">Open the atlas ↗</span></strong></a><footer class="footer-inner"><a href="https://tomonorisekioka.github.io/">関岡 寛知<span class="bilingual-subtitle" lang="en">Tomonori Sekioka</span></a></footer></main><script>
 document.addEventListener("click",function(event){
   const link=event.target.closest("a[data-analytics-event]");
   if(link && typeof window.siteAnalyticsEvent==="function"){
@@ -68,11 +60,6 @@ document.addEventListener("click",function(event){
     var themeColor = document.querySelector('meta[name="theme-color"]');
     var system = window.matchMedia('(prefers-color-scheme: dark)');
     var mode = root.getAttribute('data-theme') || 'auto';
-    if (root.lang === 'en') {
-      menu.querySelector('summary').setAttribute('aria-label', 'Choose display theme');
-      menu.querySelector('summary').title = 'Choose display theme';
-      menu.querySelector('.theme-options').setAttribute('aria-label', 'Display theme');
-    }
 
     function refresh() {
       root.style.colorScheme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
