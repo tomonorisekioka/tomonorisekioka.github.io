@@ -1,23 +1,50 @@
 <!doctype html>
-<html lang="ja" data-analytics-lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>海洋生物多様性データ活用ツール | Tomonori Sekioka</title><script>
+<html lang="ja" data-analytics-lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f3f7f8"><title>海洋生物多様性データ活用ツール | Tomonori Sekioka</title><script>
 (function(){
   const lang = new URLSearchParams(location.search).get("lang")==="en"?"en":"ja";
   document.documentElement.lang=lang;
   document.documentElement.dataset.analyticsLang=lang;
+  try {
+    const theme = localStorage.getItem("ts-theme");
+    if(theme==="light"||theme==="dark")document.documentElement.setAttribute("data-theme",theme);
+  } catch(e) { /* Follow the OS if storage is unavailable. */ }
   if(lang==="en")document.title="Marine biodiversity data tools | Tomonori Sekioka";
 })();
 </script><style>
-:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#18323e;font:17px/1.55 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:52px 24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 28px}small{color:#47717e;letter-spacing:.12em;text-transform:uppercase}a.card{display:block;background:#fff;color:inherit;border:1px solid #d1e0e4;border-radius:14px;padding:24px;margin:16px 0;text-decoration:none}a.card:hover,a.card:focus-visible{border-color:#168276;box-shadow:0 0 0 3px #16827633}h2{font-size:24px;margin:0 0 8px}p{margin:8px 0}strong{color:#08786c}footer{margin-top:32px;font-size:14px}footer a{color:inherit}@media(prefers-color-scheme:dark){body{background:#12232c;color:#e3eef0}a.card{background:#1c333e;border-color:#3b5661}small,strong{color:#8adace}}
+:root{color-scheme:light;--ink:#18323e;--muted:#47717e;--bg:#f3f7f8;--surface:#fff;--line:#9eb4bd;--accent:#08786c;--pale:#e6f1ef;--card-line:#d1e0e4;--selected-ink:#fff}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e3eef0;--muted:#8adace;--bg:#12232c;--surface:#1c333e;--line:#3b5661;--accent:#8adace;--pale:#294550;--card-line:#3b5661;--selected-ink:#12232c}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--ink:#e3eef0;--muted:#8adace;--bg:#12232c;--surface:#1c333e;--line:#3b5661;--accent:#8adace;--pale:#294550;--card-line:#3b5661;--selected-ink:#12232c}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:52px 24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 28px}small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase}a.card{display:block;background:var(--surface);color:inherit;border:1px solid var(--card-line);border-radius:14px;padding:24px;margin:16px 0;text-decoration:none}a.card:hover,a.card:focus-visible{border-color:#168276;box-shadow:0 0 0 3px #16827633}h2{font-size:24px;margin:0 0 8px}p{margin:8px 0}strong{color:var(--accent)}footer{margin-top:32px;font-size:14px}footer a{color:inherit}
 a.card img.tool-preview{display:block;width:100%;height:auto;border:1px solid #9eb4bd66;border-radius:8px;margin:14px 0 16px}a.card img[hidden]{display:none}@media(max-width:540px){main{padding:30px 16px}a.card{padding:16px}}
-.analytics-consent{position:fixed;z-index:100;left:16px;right:16px;bottom:16px;max-width:620px;margin:auto;padding:16px 20px;border-radius:12px;border:1px solid #9eb4bd;background:#fff;color:#18323e;box-shadow:0 4px 24px #0003;font-size:14px}.analytics-consent p{margin:0 0 12px}.analytics-consent-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.analytics-consent button,.analytics-settings{font:inherit;cursor:pointer}.analytics-consent button{border:1px solid #08786c;border-radius:7px;padding:8px 14px;background:#08786c;color:white}.analytics-consent button.analytics-consent-no{background:transparent;color:inherit;border-color:#9eb4bd}.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.analytics-settings{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:14px}button:focus-visible{outline:2px solid #168276;outline-offset:3px}@media(prefers-color-scheme:dark){.analytics-consent{background:#1c333e;color:#e3eef0;border-color:#3b5661}}
+.analytics-consent{position:fixed;z-index:100;left:16px;right:16px;bottom:16px;max-width:620px;margin:auto;padding:16px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 4px 24px #0003;font-size:14px}.analytics-consent p{margin:0 0 12px}.analytics-consent-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.analytics-consent button,.analytics-settings{font:inherit;cursor:pointer}.analytics-consent button{border:1px solid #08786c;border-radius:7px;padding:8px 14px;background:#08786c;color:white}.analytics-consent button.analytics-consent-no{background:transparent;color:inherit;border-color:var(--line)}.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.analytics-settings{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:14px}button:focus-visible{outline:2px solid #168276;outline-offset:3px}
 [lang="ja"] [data-language="en"],[lang="en"] [data-language="ja"]{display:none!important}
 .tools-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.language-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #9eb4bd;border-radius:7px;font-size:13px;line-height:1.5}
+.language-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.5}
 .language-switch a{display:block;padding:5px 9px;border-radius:4px;text-decoration:none;color:inherit;white-space:nowrap}
-.language-switch a[aria-current="true"]{background:#08786c;color:#fff;font-weight:650}
+.language-switch a[aria-current="true"]{background:var(--accent);color:var(--selected-ink);font-weight:650}
 .language-switch a:focus-visible{outline:2px solid #168276;outline-offset:2px}
-@media(prefers-color-scheme:dark){.language-switch{border-color:#3b5661}.language-switch a[aria-current="true"]{background:#8adace;color:#12232c}}
-</style><script defer src="analytics.js?v=20261207-tools"></script></head><body><main><div class="tools-topline"><small><span data-language="ja">研究・学習ツール</span><span data-language="en">Research &amp; learning tools</span></small><nav class="language-switch" aria-label="表示言語 / Language"><a href="?lang=ja" lang="ja" data-set-language="ja">日本語</a><a href="?lang=en" lang="en" data-set-language="en">English</a></nav></div><h1><span data-language="ja">海洋生物多様性データを活用する</span><span data-language="en">Explore marine biodiversity data</span></h1><a class="card" href="https://doi.org/10.5281/zenodo.24904219" data-analytics-event="lesson_zenodo_click"><h2><span data-language="ja">インタラクティブ教材</span><span data-language="en">Interactive lesson</span></h2><img class="tool-preview" src="assets/tools-lesson.webp" alt="解析ワークフローとAIを活用した実習手順を示す教材の画面" data-alt-en="Interactive lesson screenshot showing the analysis workflow and AI-assisted practical steps" width="1600" height="1000" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">お好みのAIアシスタントとR・QGISを使い、OBIS・GBIFの生物出現記録の取得、確認、地図化、解析を学ぶ教材です。</span><span data-language="en">Learn to retrieve, check, map and analyse OBIS and GBIF occurrence records with your preferred AI assistant, R and QGIS.</span></p><strong><span data-language="ja">Zenodoで教材を入手する ↗</span><span data-language="en">Get the lesson on Zenodo ↗</span></strong></a><p style="font-size:14px;margin:0 0 20px 24px"><a style="color:inherit" href="https://github.com/tomonorisekioka/marine-biodiversity-data-workflow" data-analytics-event="lesson_github_click"><span data-language="ja">GitHubリポジトリ ↗</span><span data-language="en">GitHub repository ↗</span></a></p><a class="card" href="https://amphipod-occurrence-atlas.pages.dev/" data-analytics-event="atlas_open_click"><h2><span data-language="ja">Amphipod Occurrence Atlas（ヨコエビ分布アトラス）</span><span data-language="en">Amphipod Occurrence Atlas</span></h2><img class="tool-preview" src="assets/atlas.png" alt="Amphipod Occurrence Atlasの画面" data-alt-en="Amphipod Occurrence Atlas screenshot" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">海産ヨコエビ類の全球分布を、緯度・水深・環境勾配に沿って探索・比較できるツールです。</span><span data-language="en">Explore and compare global distributions of marine amphipods across latitude, depth and environmental gradients.</span></p><strong><span data-language="ja">アトラスを開く ↗</span><span data-language="en">Open the atlas ↗</span></strong></a><footer class="footer-inner"><a href="https://tomonorisekioka.github.io/"><span data-language="ja">関岡 寛知</span><span data-language="en">Tomonori Sekioka</span></a></footer></main><script>
+
+.tools-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.theme-menu{position:relative;flex:none;margin-left:0;font-size:12px}
+.theme-menu summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;line-height:1.45;cursor:pointer;user-select:none}
+.theme-menu summary::-webkit-details-marker{display:none}
+.theme-menu summary:hover,.theme-menu[open] summary{border-color:var(--accent)}
+.theme-menu summary:focus-visible,.theme-options button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.theme-glyph{font-size:17px;line-height:1}
+.theme-chevron{font-size:15px;color:var(--muted)}
+.theme-options{position:absolute;z-index:20;top:calc(100% + 8px);right:0;width:188px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.19)}
+.theme-options button{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:9px 10px;color:var(--ink);background:transparent;border:0;border-radius:4px;font:inherit;line-height:1.5;text-align:left;cursor:pointer}
+.theme-options button:hover{background:var(--pale)}
+.theme-options button[aria-pressed="true"]{font-weight:750;color:var(--accent)}
+.theme-options button[aria-pressed="true"]::after{content:"✓";font-size:14px}
+@media(max-width:540px){.theme-menu summary{min-width:78px;padding:6px 8px}.theme-options{width:186px}}
+</style><script defer src="analytics.js?v=20261207-tools"></script></head><body><main><div class="tools-topline"><small><span data-language="ja">研究・学習ツール</span><span data-language="en">Research &amp; learning tools</span></small><div class="tools-controls"><nav class="language-switch" aria-label="表示言語 / Language"><a href="?lang=ja" lang="ja" data-set-language="ja">日本語</a><a href="?lang=en" lang="en" data-set-language="en">English</a></nav><details class="theme-menu" id="theme-menu">
+        <summary aria-label="表示テーマを選択" title="表示テーマを選択"><span class="theme-glyph" aria-hidden="true">◐</span><span id="theme-current">Auto</span><span class="theme-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="theme-options" role="group" aria-label="表示テーマ">
+          <button type="button" data-theme-option="auto" aria-pressed="true"><span data-language="ja">Auto · OSに合わせる</span><span data-language="en">Auto · System</span></button>
+          <button type="button" data-theme-option="light" aria-pressed="false">☀ Light</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false">☾ Dark</button>
+        </div>
+      </details></div></div><h1><span data-language="ja">海洋生物多様性データを活用する</span><span data-language="en">Explore marine biodiversity data</span></h1><a class="card" href="https://doi.org/10.5281/zenodo.24904219" data-analytics-event="lesson_zenodo_click"><h2><span data-language="ja">インタラクティブ教材</span><span data-language="en">Interactive lesson</span></h2><img class="tool-preview" src="assets/tools-lesson.webp" alt="解析ワークフローとAIを活用した実習手順を示す教材の画面" data-alt-en="Interactive lesson screenshot showing the analysis workflow and AI-assisted practical steps" width="1600" height="1000" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">お好みのAIアシスタントとR・QGISを使い、OBIS・GBIFの生物出現記録の取得、確認、地図化、解析を学ぶ教材です。</span><span data-language="en">Learn to retrieve, check, map and analyse OBIS and GBIF occurrence records with your preferred AI assistant, R and QGIS.</span></p><strong><span data-language="ja">Zenodoで教材を入手する ↗</span><span data-language="en">Get the lesson on Zenodo ↗</span></strong></a><p style="font-size:14px;margin:0 0 20px 24px"><a style="color:inherit" href="https://github.com/tomonorisekioka/marine-biodiversity-data-workflow" data-analytics-event="lesson_github_click"><span data-language="ja">GitHubリポジトリ ↗</span><span data-language="en">GitHub repository ↗</span></a></p><a class="card" href="https://amphipod-occurrence-atlas.pages.dev/" data-analytics-event="atlas_open_click"><h2><span data-language="ja">Amphipod Occurrence Atlas（ヨコエビ分布アトラス）</span><span data-language="en">Amphipod Occurrence Atlas</span></h2><img class="tool-preview" src="assets/atlas.png" alt="Amphipod Occurrence Atlasの画面" data-alt-en="Amphipod Occurrence Atlas screenshot" decoding="async" onerror="this.hidden=true"><p><span data-language="ja">海産ヨコエビ類の全球分布を、緯度・水深・環境勾配に沿って探索・比較できるツールです。</span><span data-language="en">Explore and compare global distributions of marine amphipods across latitude, depth and environmental gradients.</span></p><strong><span data-language="ja">アトラスを開く ↗</span><span data-language="en">Open the atlas ↗</span></strong></a><footer class="footer-inner"><a href="https://tomonorisekioka.github.io/"><span data-language="ja">関岡 寛知</span><span data-language="en">Tomonori Sekioka</span></a></footer></main><script>
 const pageLanguage=document.documentElement.lang;
 document.querySelectorAll("[data-set-language]").forEach(function(link){
   if(link.dataset.setLanguage===pageLanguage)link.setAttribute("aria-current","true");
@@ -31,4 +58,72 @@ document.addEventListener("click",function(event){
     window.siteAnalyticsEvent(link.dataset.analyticsEvent,{transport_type:"beacon"});
   }
 });
-</script></body></html>
+</script><script>
+  (function () {
+    var root = document.documentElement;
+    var menu = document.getElementById('theme-menu');
+    var label = document.getElementById('theme-current');
+    var glyph = menu.querySelector('.theme-glyph');
+    var options = menu.querySelectorAll('[data-theme-option]');
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+    var mode = root.getAttribute('data-theme') || 'auto';
+    if (root.lang === 'en') {
+      menu.querySelector('summary').setAttribute('aria-label', 'Choose display theme');
+      menu.querySelector('summary').title = 'Choose display theme';
+      menu.querySelector('.theme-options').setAttribute('aria-label', 'Display theme');
+    }
+
+    function refresh() {
+      root.style.colorScheme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
+      label.textContent = mode === 'auto' ? 'Auto' : (mode === 'dark' ? 'Dark' : 'Light');
+      glyph.textContent = mode === 'auto' ? '◐' : (mode === 'dark' ? '☾' : '☀');
+      if (themeColor) themeColor.setAttribute('content',
+        (mode === 'dark' || (mode === 'auto' && system.matches)) ? '#12232c' : '#f3f7f8');
+      options.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-option') === mode));
+      });
+    }
+    options.forEach(function (button) {
+      button.addEventListener('click', function () {
+        mode = button.getAttribute('data-theme-option');
+        if (mode === 'auto') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        try {
+          if (mode === 'auto') localStorage.removeItem('ts-theme');
+          else localStorage.setItem('ts-theme', mode);
+        } catch (e) { /* Keep the current selection for this page. */ }
+        refresh();
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      });
+    });
+    system.addEventListener('change', function () { if (mode === 'auto') refresh(); });
+    // Also restore a preference changed on another page or in another tab.
+    function syncThemePreference() {
+      try {
+        var saved = localStorage.getItem('ts-theme');
+        mode = (saved === 'light' || saved === 'dark') ? saved : 'auto';
+        if (mode === 'auto') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        refresh();
+      } catch (e) { /* Keep the current selection if storage is unavailable. */ }
+    }
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'ts-theme' || event.key === null) syncThemePreference();
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) syncThemePreference();
+    });
+    document.addEventListener('click', function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    refresh();
+  })();
+  </script></body></html>
