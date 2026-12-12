@@ -133,3 +133,12 @@
 .research-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
 .research-figure{min-width:0;margin:0}.research-figure img{display:block;width:100%;height:auto;border-radius:4px;background:var(--bg)}.research-figure figcaption{color:var(--muted);font-size:12px;margin-top:11px;line-height:1.5}
 @media(max-width:640px){.research-layout{grid-template-columns:1fr;gap:24px}}
+
+/* Home masthead: existing Stenothoidae photograph, independent of display theme. */
+.stenothoid-banner{position:relative;margin:0;background:#090c10;color:#f2f2ed;overflow:hidden}
+.stenothoid-banner-inner{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(122px,14vw,176px);padding-block:20px}
+.stenothoid-banner-inner img{position:absolute;z-index:-2;right:0;top:0;width:73%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.stenothoid-banner-inner::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#090c10 12%,#090c10 25%,rgba(9,12,16,.92) 30%,rgba(9,12,16,.16) 53%,transparent 70%,rgba(9,12,16,.15) 94%,#090c10 100%)}
+.stenothoid-banner figcaption{font-size:14px;line-height:1.5;letter-spacing:.045em;font-weight:650;text-shadow:0 1px 5px #000}
+.stenothoid-banner figcaption small{display:block;color:#d0d9db;font-size:11px;letter-spacing:.015em;font-weight:400;margin-top:4px}
+@media(max-width:640px){.stenothoid-banner-inner{min-height:120px;padding-block:12px}.stenothoid-banner-inner img{width:100%;object-position:50% 39%}.stenothoid-banner-inner::before{background:linear-gradient(90deg,rgba(9,12,16,.92),rgba(9,12,16,.55) 36%,transparent 72%),linear-gradient(0deg,rgba(9,12,16,.6),transparent 55%)}.stenothoid-banner figcaption{font-size:12px}.stenothoid-banner figcaption small{font-size:10px}}
